@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nolan Cochran Research — Forms</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Syne:wght@400;500;600;700;800&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0c0c0f;--ink2:#1a1a20;--ink3:#2c2c36;--cream:#faf9f6;--smoke:#f0efe9;--white:#fff;--gold:#c9a84c;--gold2:#e8c96a;--steel:#4a5568;--mist:#8892a4;--bd:rgba(255,255,255,0.08);--bdl:rgba(0,0,0,0.09);--serif:'Playfair Display',Georgia,serif;--ui:'Syne',sans-serif;--mono:'JetBrains Mono',monospace;--t:0.3s cubic-bezier(0.4,0,0.2,1);}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:var(--ui);background:var(--cream);color:var(--ink);-webkit-font-smoothing:antialiased;overflow-x:hidden;}
+body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");pointer-events:none;z-index:0;opacity:0.4;}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:500;display:flex;align-items:center;padding:0 40px;height:68px;background:rgba(12,12,15,0.97);backdrop-filter:blur(20px);border-bottom:1px solid var(--bd);}
+.n-logo{font-family:var(--mono);font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:var(--white);display:flex;align-items:center;gap:12px;}
+.n-logo::before{content:'';width:6px;height:6px;background:var(--gold);border-radius:50%;animation:pulse 2s ease infinite;}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1);}50%{opacity:0.5;transform:scale(0.7);}}
+.n-logo strong{color:var(--gold);}
+
+/* SWITCHER */
+.switcher{background:var(--ink2);border-bottom:2px solid rgba(201,168,76,0.18);display:flex;align-items:center;margin-top:68px;position:sticky;top:68px;z-index:400;}
+.sw-btn{flex:1;max-width:340px;padding:0 32px;height:52px;font-family:var(--mono);font-size:10px;letter-spacing:0.13em;text-transform:uppercase;color:rgba(255,255,255,0.35);background:transparent;border:none;border-bottom:2px solid transparent;margin-bottom:-2px;cursor:pointer;transition:all var(--t);display:flex;align-items:center;gap:10px;}
+.sw-btn::before{content:'';width:5px;height:5px;border-radius:50%;background:var(--gold);opacity:0;transition:opacity var(--t);flex-shrink:0;}
+.sw-btn.on{color:var(--gold);border-bottom-color:var(--gold);}
+.sw-btn.on::before{opacity:1;}
+.sw-btn:hover:not(.on){color:rgba(255,255,255,0.6);}
+.sw-sep{width:1px;height:20px;background:rgba(255,255,255,0.08);}
+
+/* PANELS */
+.form-panel{display:none;}
+.form-panel.active{display:block;animation:fIn 0.3s ease;}
+@keyframes fIn{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:none;}}
+
+/* PAGE HEADER */
+.ph{background:var(--ink);padding:64px 48px 56px;position:relative;overflow:hidden;}
+.ph-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(201,168,76,0.04) 1px,transparent 1px),linear-gradient(90deg,rgba(201,168,76,0.04) 1px,transparent 1px);background-size:60px 60px;pointer-events:none;}
+.ph-glow{position:absolute;top:-120px;right:-80px;width:440px;height:440px;background:radial-gradient(circle,rgba(201,168,76,0.1) 0%,transparent 70%);pointer-events:none;}
+.ph::after{content:'';position:absolute;bottom:0;left:0;right:0;height:1px;background:linear-gradient(to right,var(--gold),transparent 60%);}
+.phi{max-width:800px;margin:0 auto;position:relative;z-index:1;}
+.ph-ey{font-family:var(--mono);font-size:10px;letter-spacing:0.18em;text-transform:uppercase;color:var(--gold);margin-bottom:14px;display:flex;align-items:center;gap:12px;}
+.ph-ey::before{content:'';width:24px;height:1px;background:var(--gold);}
+.ph h1{font-family:var(--serif);font-size:clamp(28px,4vw,46px);font-weight:700;color:var(--white);letter-spacing:-0.02em;margin-bottom:12px;}
+.ph h1 em{font-style:italic;color:var(--gold);}
+.ph p{font-size:14px;color:rgba(255,255,255,0.42);max-width:520px;font-weight:300;line-height:1.75;}
+
+/* CAT FILTER BAR (article feedback) */
+.cat-bar{background:var(--ink2);border-bottom:1px solid rgba(201,168,76,0.12);padding:14px 48px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;position:relative;z-index:1;}
+.cat-bar-label{font-family:var(--mono);font-size:9px;letter-spacing:0.14em;text-transform:uppercase;color:var(--mist);margin-right:4px;}
+.cpill{font-family:var(--mono);font-size:10px;letter-spacing:0.08em;text-transform:uppercase;padding:5px 14px;border:1px solid rgba(255,255,255,0.1);background:transparent;color:rgba(255,255,255,0.35);cursor:pointer;border-radius:20px;transition:all var(--t);}
+.cpill.on,.cpill:hover{background:rgba(201,168,76,0.12);color:var(--gold);border-color:rgba(201,168,76,0.35);}
+
+/* LAYOUT */
+.wrap{max-width:800px;margin:0 auto;padding:48px 48px 72px;position:relative;z-index:1;}
+.sec-head{display:flex;align-items:center;gap:14px;margin-bottom:22px;padding-bottom:13px;border-bottom:1px solid var(--bdl);}
+.sec-num{font-family:var(--mono);font-size:10px;letter-spacing:0.12em;color:var(--gold);}
+.sec-title{font-family:var(--serif);font-size:20px;font-weight:700;color:var(--ink);}
+.divider{height:1px;background:linear-gradient(to right,var(--gold),transparent 60%);margin:30px 0;}
+
+/* CARDS */
+.card{background:var(--white);border:1px solid var(--bdl);padding:30px 34px;margin-bottom:6px;position:relative;overflow:hidden;}
+.card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(to right,var(--gold),transparent);}
+
+/* FORM FIELDS */
+.fg{display:flex;flex-direction:column;gap:6px;margin-bottom:19px;}
+.fg:last-child{margin-bottom:0;}
+.fg label{font-family:var(--mono);font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:var(--mist);}
+.fg input,.fg select,.fg textarea{width:100%;padding:10px 13px;background:var(--smoke);border:1px solid var(--bdl);font-family:var(--ui);font-size:14px;color:var(--ink);outline:none;transition:border-color var(--t),background var(--t);border-radius:0;appearance:none;}
+.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:var(--gold);background:var(--white);}
+.fg textarea{min-height:90px;resize:vertical;line-height:1.65;}
+.fg select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23888' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 13px center;padding-right:38px;background-color:var(--smoke);cursor:pointer;}
+.fg select:focus{background-color:var(--white);}
+.fr2{display:grid;grid-template-columns:1fr 1fr;gap:13px;}
+
+/* STARS */
+.star-row{display:flex;gap:8px;margin-top:4px;}
+.star{font-size:26px;color:rgba(0,0,0,0.1);cursor:pointer;transition:color 0.1s,transform 0.1s;user-select:none;line-height:1;}
+.star:hover{transform:scale(1.15);}
+.star.on{color:var(--gold);}
+
+/* SCALES */
+.scale-row{display:flex;gap:4px;margin-top:4px;}
+.scale-btn{flex:1;padding:10px 4px;background:var(--smoke);border:1px solid var(--bdl);font-family:var(--mono);font-size:12px;font-weight:500;color:var(--mist);cursor:pointer;text-align:center;transition:all 0.12s;}
+.scale-btn:hover{border-color:rgba(201,168,76,0.4);color:var(--gold);background:rgba(201,168,76,0.06);}
+.scale-btn.on{background:rgba(201,168,76,0.12);border-color:var(--gold);color:var(--gold);}
+.scale-labels{display:flex;justify-content:space-between;margin-top:5px;}
+.scale-labels span{font-family:var(--mono);font-size:9px;letter-spacing:0.08em;text-transform:uppercase;color:var(--mist);}
+
+/* RADIO / CHECK */
+.radio-group{display:flex;flex-direction:column;gap:9px;margin-top:6px;}
+.r-opt,.c-opt{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--ink);cursor:pointer;line-height:1.35;}
+.r-opt input,.c-opt input{accent-color:var(--gold);width:15px;height:15px;cursor:pointer;flex-shrink:0;}
+.check-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:6px;}
+
+/* BUTTONS */
+.actions{display:flex;gap:12px;align-items:center;margin-top:26px;}
+.btn-g{background:linear-gradient(135deg,var(--gold),var(--gold2));color:var(--ink);border:none;padding:13px 30px;font-family:var(--ui);font-size:12px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;cursor:pointer;transition:all var(--t);clip-path:polygon(0 0,calc(100% - 8px) 0,100% 8px,100% 100%,8px 100%,0 calc(100% - 8px));}
+.btn-g:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(201,168,76,0.3);}
+.btn-ghost{background:transparent;color:var(--steel);border:1px solid var(--bdl);padding:13px 22px;font-family:var(--ui);font-size:12px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;cursor:pointer;transition:all var(--t);}
+.btn-ghost:hover{border-color:var(--gold);color:var(--gold);}
+
+/* SUCCESS */
+.done{display:none;background:var(--ink);border:1px solid rgba(201,168,76,0.3);padding:40px;text-align:center;margin-top:20px;position:relative;overflow:hidden;}
+.done::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(to right,var(--gold),var(--gold2));}
+.done-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(201,168,76,0.025) 1px,transparent 1px),linear-gradient(90deg,rgba(201,168,76,0.025) 1px,transparent 1px);background-size:40px 40px;pointer-events:none;}
+.done-inner{position:relative;z-index:1;}
+.done-mark{font-family:var(--mono);font-size:26px;color:var(--gold);margin-bottom:12px;}
+.done h2{font-family:var(--serif);font-size:24px;font-weight:700;color:var(--white);margin-bottom:10px;}
+.done h2 em{font-style:italic;color:var(--gold);}
+.done p{font-size:13px;color:rgba(255,255,255,0.42);line-height:1.7;max-width:400px;margin:0 auto;}
+
+/* FOOTER */
+footer{background:var(--ink);border-top:1px solid var(--bd);padding:32px 48px;position:relative;z-index:1;}
+.ft{max-width:800px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;}
+.f-logo{font-family:var(--mono);font-size:12px;letter-spacing:0.12em;text-transform:uppercase;color:var(--white);}
+.f-logo span{color:var(--gold);}
+.f-copy{font-size:11px;color:rgba(255,255,255,0.2);font-family:var(--mono);}
+
+/* ADMIN BAR */
+#admin-bar{background:var(--ink2);border-top:1px solid var(--bd);padding:10px 48px;display:flex;align-items:center;justify-content:center;}
+.admin-trigger{font-family:var(--mono);font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:rgba(255,255,255,0.2);cursor:pointer;transition:color var(--t);}
+.admin-trigger:hover{color:var(--gold);}
+
+/* ADMIN LOGIN */
+#admin-login-wrap{display:none;max-width:400px;margin:32px auto;background:var(--white);border:1px solid var(--bdl);border-top:2px solid var(--gold);padding:30px 34px;position:relative;z-index:1;}
+#admin-login-wrap h3{font-family:var(--serif);font-size:20px;font-weight:700;color:var(--ink);margin-bottom:6px;}
+#admin-login-wrap .sub{font-size:13px;color:var(--mist);margin-bottom:18px;}
+.login-err{display:none;font-family:var(--mono);font-size:11px;color:#ef4444;margin-top:8px;background:rgba(239,68,68,0.06);padding:8px 12px;border-left:2px solid #ef4444;}
+
+/* ADMIN PANEL */
+#admin-wrap{display:none;padding:0 48px 64px;max-width:1000px;margin:0 auto;position:relative;z-index:1;}
+.a-head{padding:36px 0 18px;border-bottom:1px solid var(--bdl);margin-bottom:24px;display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:14px;}
+.a-head h2{font-family:var(--serif);font-size:24px;font-weight:700;color:var(--ink);}
+.a-head .sub{font-size:13px;color:var(--mist);margin-top:3px;}
+.a-btns{display:flex;gap:8px;flex-wrap:wrap;}
+.a-btn{font-family:var(--mono);font-size:10px;letter-spacing:0.1em;text-transform:uppercase;padding:8px 16px;border:1px solid var(--bdl);background:var(--smoke);color:var(--steel);cursor:pointer;transition:all var(--t);}
+.a-btn:hover{background:rgba(201,168,76,0.08);color:var(--gold);border-color:rgba(201,168,76,0.3);}
+.a-btn-danger{color:#f87171;border-color:rgba(248,113,113,0.2);background:rgba(248,113,113,0.05);}
+.a-btn-danger:hover{background:rgba(248,113,113,0.12);}
+.a-form-tabs{display:flex;gap:0;border-bottom:2px solid var(--bdl);margin-bottom:24px;}
+.a-form-tab{font-family:var(--mono);font-size:11px;letter-spacing:0.12em;text-transform:uppercase;padding:12px 24px;border:none;background:transparent;color:var(--mist);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-2px;transition:all var(--t);}
+.a-form-tab.on{color:var(--gold);border-bottom-color:var(--gold);}
+.a-tab-panel{display:none;}
+.a-tab-panel.show{display:block;}
+.a-cat-tabs{display:flex;gap:6px;margin-bottom:16px;flex-wrap:wrap;}
+.a-cat-tab{font-family:var(--mono);font-size:9px;letter-spacing:0.1em;text-transform:uppercase;padding:5px 14px;border:1px solid rgba(0,0,0,0.1);background:var(--smoke);color:var(--mist);cursor:pointer;border-radius:20px;transition:all var(--t);}
+.a-cat-tab.on,.a-cat-tab:hover{background:rgba(201,168,76,0.1);color:var(--gold);border-color:rgba(201,168,76,0.3);}
+.a-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:24px;}
+.a-stat{background:var(--white);border:1px solid var(--bdl);border-top:2px solid var(--gold);padding:15px 18px;}
+.a-stat-l{font-family:var(--mono);font-size:9px;letter-spacing:0.12em;text-transform:uppercase;color:var(--mist);margin-bottom:5px;}
+.a-stat-v{font-family:var(--serif);font-size:24px;font-weight:700;color:var(--ink);}
+.a-stat-s{font-family:var(--mono);font-size:10px;color:var(--mist);margin-top:2px;}
+.resp-list-head{font-family:var(--mono);font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:var(--mist);margin-bottom:12px;display:flex;justify-content:space-between;}
+.resp-card{background:var(--white);border:1px solid var(--bdl);padding:20px 24px;margin-bottom:8px;position:relative;}
+.resp-card::before{content:'';position:absolute;top:0;left:0;width:3px;height:100%;background:var(--gold);}
+.resp-meta{display:flex;align-items:center;gap:10px;margin-bottom:13px;flex-wrap:wrap;}
+.resp-id{font-family:var(--mono);font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:var(--mist);}
+.resp-time{font-family:var(--mono);font-size:11px;color:var(--mist);}
+.resp-tag{font-family:var(--mono);font-size:9px;letter-spacing:0.08em;text-transform:uppercase;padding:3px 9px;border:1px solid rgba(201,168,76,0.3);color:var(--gold);background:rgba(201,168,76,0.08);}
+.resp-tag.blue{border-color:rgba(96,165,250,0.3);color:#60a5fa;background:rgba(96,165,250,0.08);}
+.resp-tag.purple{border-color:rgba(167,139,250,0.3);color:#a78bfa;background:rgba(167,139,250,0.08);}
+.resp-tag.green{border-color:rgba(52,211,153,0.3);color:#34d399;background:rgba(52,211,153,0.08);}
+.resp-tag.orange{border-color:rgba(251,146,60,0.3);color:#fb923c;background:rgba(251,146,60,0.08);}
+.resp-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 22px;}
+.resp-row .rk{font-family:var(--mono);font-size:9px;letter-spacing:0.1em;text-transform:uppercase;color:var(--mist);margin-bottom:2px;}
+.resp-row .rv{font-size:13px;color:var(--ink);line-height:1.5;}
+.resp-row.full{grid-column:1 / -1;}
+.stars-gold{color:var(--gold);}
+.stars-dim{color:rgba(0,0,0,0.1);}
+.empty-resp{text-align:center;padding:40px;background:var(--white);border:1px solid var(--bdl);}
+.empty-resp p{font-size:14px;color:var(--mist);}
+
+@media(max-width:680px){
+  nav{padding:0 20px;}
+  .sw-btn{max-width:none;flex:1;padding:0 16px;font-size:9px;}
+  .sw-sep{display:none;}
+  .ph{padding:52px 24px 44px;}
+  .cat-bar{padding:13px 24px;}
+  .wrap{padding:36px 24px 56px;}
+  .card{padding:24px 20px;}
+  .fr2{grid-template-columns:1fr;}
+  .check-grid{grid-template-columns:1fr;}
+  .a-stats{grid-template-columns:1fr 1fr;}
+  .resp-grid{grid-template-columns:1fr;}
+  .resp-row.full{grid-column:1;}
+  #admin-wrap{padding:0 20px 48px;}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="n-logo">Nolan Cochran &nbsp;<strong>Research</strong></div>
+</nav>
+
+<!-- SWITCHER -->
+<div class="switcher">
+  <button class="sw-btn on" onclick="switchForm('biz',this)">Business Analysis Feedback</button>
+  <div class="sw-sep"></div>
+  <button class="sw-btn" onclick="switchForm('art',this)">Article Feedback</button>
+</div>
+
+
+<!-- ═══════════════════════════════
+  FORM A — BUSINESS ANALYSIS FEEDBACK
+═══════════════════════════════ -->
+<div class="form-panel active" id="panel-biz">
+  <div class="ph">
+    <div class="ph-grid"></div>
+    <div class="phi">
+      <div class="ph-ey">Post-Delivery Survey</div>
+      <h1>Business Analysis <em>Feedback</em></h1>
+      <p>You received a free custom analysis. Two minutes of honest feedback helps every future report land better.</p>
+    </div>
+  </div>
+
+  <div class="wrap" id="biz-wrap">
+
+    <div class="sec-head"><span class="sec-num">01 —</span><span class="sec-title">About the Report</span></div>
+    <div class="card">
+      <div class="fr2">
+        <div class="fg">
+          <label>Business name</label>
+          <input type="text" id="b-biz" placeholder="Your business or project">
+        </div>
+        <div class="fg">
+          <label>Industry</label>
+          <select id="b-industry">
+            <option value="">Select...</option>
+            <option>Local Retail</option>
+            <option>Restaurant / Food &amp; Bev</option>
+            <option>E-Commerce / Online Store</option>
+            <option>Services &amp; Contractors</option>
+            <option>Technology</option>
+            <option>Healthcare</option>
+            <option>Real Estate</option>
+            <option>Manufacturing</option>
+            <option>Other</option>
+          </select>
+        </div>
+      </div>
+      <div class="fg">
+        <label>Type of analysis received</label>
+        <select id="b-type">
+          <option value="">Select...</option>
+          <option>Market Analysis</option>
+          <option>Competitive Analysis</option>
+          <option>Macro / Economic Context</option>
+          <option>Business Model Review</option>
+          <option>Sector Research</option>
+          <option>Opportunity Report</option>
+          <option>Other / Mixed</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="sec-head"><span class="sec-num">02 —</span><span class="sec-title">Quality &amp; Value</span></div>
+    <div class="card">
+      <div class="fg">
+        <label>Overall satisfaction</label>
+        <div class="star-row" id="b-stars"></div>
+      </div>
+      <div class="fg">
+        <label>The analysis was accurate and well-researched</label>
+        <div class="scale-row" id="b-accurate"></div>
+        <div class="scale-labels"><span>Strongly disagree</span><span>Strongly agree</span></div>
+      </div>
+      <div class="fg">
+        <label>The findings were relevant to my specific situation</label>
+        <div class="scale-row" id="b-relevant"></div>
+        <div class="scale-labels"><span>Strongly disagree</span><span>Strongly agree</span></div>
+      </div>
+      <div class="fg">
+        <label>Delivery timing</label>
+        <div class="radio-group">
+          <label class="r-opt"><input type="radio" name="b-timing" value="Earlier than expected"> Earlier than expected</label>
+          <label class="r-opt"><input type="radio" name="b-timing" value="On time"> On time</label>
+          <label class="r-opt"><input type="radio" name="b-timing" value="Slightly late"> Slightly late but acceptable</label>
+          <label class="r-opt"><input type="radio" name="b-timing" value="Too late"> Too late</label>
+        </div>
+      </div>
+      <div class="fg">
+        <label>How likely are you to act on the recommendations?</label>
+        <div class="radio-group">
+          <label class="r-opt"><input type="radio" name="b-act" value="Very likely"> Very likely — already planning to</label>
+          <label class="r-opt"><input type="radio" name="b-act" value="Likely"> Likely</label>
+          <label class="r-opt"><input type="radio" name="b-act" value="Unsure"> Unsure</label>
+          <label class="r-opt"><input type="radio" name="b-act" value="Unlikely"> Unlikely</label>
+        </div>
+      </div>
+      <div class="fg">
+        <label>How likely are you to recommend this to another business owner?<span style="display:block;font-family:var(--mono);font-size:9px;color:var(--mist);margin-top:3px;letter-spacing:0.06em;">0 = not at all · 10 = absolutely</span></label>
+        <div class="scale-row" id="b-nps" style="margin-top:6px;"></div>
+        <div class="scale-labels"><span>Not likely</span><span>Extremely likely</span></div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="sec-head"><span class="sec-num">03 —</span><span class="sec-title">Your Thoughts</span></div>
+    <div class="card">
+      <div class="fg">
+        <label>What was most useful in the report?</label>
+        <textarea id="b-useful" placeholder="e.g. The competitive gap analysis surfaced a pricing opportunity I hadn't seen..."></textarea>
+      </div>
+      <div class="fg">
+        <label>What could have been improved?</label>
+        <textarea id="b-improve" placeholder="e.g. Deeper local market data, more on pricing benchmarks..."></textarea>
+      </div>
+      <div class="fg">
+        <label>Would you apply for another free analysis?</label>
+        <div class="radio-group">
+          <label class="r-opt"><input type="radio" name="b-return" value="Yes, definitely"> Yes, definitely</label>
+          <label class="r-opt"><input type="radio" name="b-return" value="Probably"> Probably</label>
+          <label class="r-opt"><input type="radio" name="b-return" value="Unsure"> Unsure</label>
+          <label class="r-opt"><input type="radio" name="b-return" value="Probably not"> Probably not</label>
+        </div>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button class="btn-g" onclick="submitBiz()">Submit Feedback →</button>
+      <button class="btn-ghost" onclick="resetBiz()">Clear</button>
+    </div>
+    <div class="done" id="b-done">
+      <div class="done-grid"></div>
+      <div class="done-inner">
+        <div class="done-mark">◆</div>
+        <h2>Feedback <em>Received</em></h2>
+        <p>Thank you — this shapes the quality of every future analysis from Nolan Cochran Research.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════
+  FORM B — ARTICLE READER FEEDBACK
+═══════════════════════════════ -->
+<div class="form-panel" id="panel-art">
+  <div class="ph">
+    <div class="ph-grid"></div>
+    <div class="ph-glow"></div>
+    <div class="phi">
+      <div class="ph-ey">Reader Feedback</div>
+      <h1>What Did You Think of the <em>Article?</em></h1>
+      <p>Read a research report from Nolan Cochran Research? Share your honest thoughts — what landed, what didn't, and what you want to see next.</p>
+    </div>
+  </div>
+
+  <!-- Category pills — lets reader tag which type of article they read -->
+  <div class="cat-bar">
+    <span class="cat-bar-label">Article category:</span>
+    <button class="cpill on" data-cat="" onclick="setCat('',this)">Not sure</button>
+    <button class="cpill" data-cat="Macro" onclick="setCat('Macro',this)">Macro</button>
+    <button class="cpill" data-cat="Sectors" onclick="setCat('Sectors',this)">Sectors</button>
+    <button class="cpill" data-cat="Business Analysis" onclick="setCat('Business Analysis',this)">Business</button>
+    <button class="cpill" data-cat="Policy" onclick="setCat('Policy',this)">Policy</button>
+  </div>
+
+  <div class="wrap" id="art-wrap">
+
+    <!-- S1: About the article -->
+    <div class="sec-head"><span class="sec-num">01 —</span><span class="sec-title">The Article</span></div>
+    <div class="card">
+      <div class="fg">
+        <label>Article title or topic <span style="font-family:var(--mono);font-size:9px;color:var(--mist);letter-spacing:0.05em;">(optional — if you remember)</span></label>
+        <input type="text" id="a-title" placeholder="e.g. The Fed's Rate Pause and What it Means for Small Business">
+      </div>
+      <div class="fr2">
+        <div class="fg">
+          <label>How did you find this article?</label>
+          <select id="a-source">
+            <option value="">Select...</option>
+            <option>Email newsletter</option>
+            <option>Website / direct visit</option>
+            <option>Shared by someone</option>
+            <option>Social media</option>
+            <option>Search engine</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="fg">
+          <label>I would describe myself as a...</label>
+          <select id="a-reader">
+            <option value="">Select...</option>
+            <option>Regular reader</option>
+            <option>Occasional reader</option>
+            <option>First-time reader</option>
+          </select>
+        </div>
+      </div>
+      <div class="fg">
+        <label>What best describes you?</label>
+        <div class="radio-group" style="flex-direction:row;flex-wrap:wrap;gap:12px 20px;">
+          <label class="r-opt"><input type="radio" name="a-type" value="Business owner"> Business owner</label>
+          <label class="r-opt"><input type="radio" name="a-type" value="Investor / trader"> Investor / trader</label>
+          <label class="r-opt"><input type="radio" name="a-type" value="Student"> Student</label>
+          <label class="r-opt"><input type="radio" name="a-type" value="Professional"> Professional</label>
+          <label class="r-opt"><input type="radio" name="a-type" value="General interest"> General interest</label>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- S2: Overall impression -->
+    <div class="sec-head"><span class="sec-num">02 —</span><span class="sec-title">Your Overall Impression</span></div>
+    <div class="card">
+      <div class="fg">
+        <label>Overall rating</label>
+        <div class="star-row" id="a-stars"></div>
+      </div>
+      <div class="fg">
+        <label>The article was well-written and easy to follow</label>
+        <div class="scale-row" id="a-clarity"></div>
+        <div class="scale-labels"><span>Strongly disagree</span><span>Strongly agree</span></div>
+      </div>
+      <div class="fg">
+        <label>The analysis felt rigorous and backed by solid research</label>
+        <div class="scale-row" id="a-rigor"></div>
+        <div class="scale-labels"><span>Strongly disagree</span><span>Strongly agree</span></div>
+      </div>
+      <div class="fg">
+        <label>The article was relevant and useful to me personally</label>
+        <div class="scale-row" id="a-useful"></div>
+        <div class="scale-labels"><span>Strongly disagree</span><span>Strongly agree</span></div>
+      </div>
+      <div class="fg">
+        <label>How would you describe the length?</label>
+        <div class="radio-group" style="flex-direction:row;flex-wrap:wrap;gap:12px 20px;">
+          <label class="r-opt"><input type="radio" name="a-length" value="Too long"> Too long</label>
+          <label class="r-opt"><input type="radio" name="a-length" value="About right"> About right</label>
+          <label class="r-opt"><input type="radio" name="a-length" value="Too short"> Too short — wanted more</label>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- S3: Content -->
+    <div class="sec-head"><span class="sec-num">03 —</span><span class="sec-title">Content &amp; Ideas</span></div>
+    <div class="card">
+      <div class="fg">
+        <label>Which parts were most valuable to you? <span style="font-family:var(--mono);font-size:9px;color:var(--mist);">Select all that apply</span></label>
+        <div class="check-grid">
+          <label class="c-opt"><input type="checkbox" value="The data and evidence"> The data and evidence</label>
+          <label class="c-opt"><input type="checkbox" value="The analysis and interpretation"> The analysis &amp; interpretation</label>
+          <label class="c-opt"><input type="checkbox" value="The macro / economic context"> The macro / economic context</label>
+          <label class="c-opt"><input type="checkbox" value="The business implications"> The business implications</label>
+          <label class="c-opt"><input type="checkbox" value="The conclusions and takeaways"> The conclusions &amp; takeaways</label>
+          <label class="c-opt"><input type="checkbox" value="The writing and structure"> The writing and structure</label>
+        </div>
+      </div>
+      <div class="fg">
+        <label>Did this article change or add to your thinking on the topic?</label>
+        <div class="radio-group">
+          <label class="r-opt"><input type="radio" name="a-changed" value="Yes, significantly"> Yes, significantly — I see it differently now</label>
+          <label class="r-opt"><input type="radio" name="a-changed" value="Yes, somewhat"> Yes, somewhat — it added useful context</label>
+          <label class="r-opt"><input type="radio" name="a-changed" value="Not really"> Not really — confirmed what I already thought</label>
+          <label class="r-opt"><input type="radio" name="a-changed" value="No"> No — I disagreed with the analysis</label>
+        </div>
+      </div>
+      <div class="fg">
+        <label>Topics you'd like to see covered next <span style="font-family:var(--mono);font-size:9px;color:var(--mist);">Select all that interest you</span></label>
+        <div class="check-grid" id="a-topics-grid">
+          <label class="c-opt"><input type="checkbox" value="Fed policy & interest rates"> Fed policy &amp; interest rates</label>
+          <label class="c-opt"><input type="checkbox" value="Consumer spending trends"> Consumer spending trends</label>
+          <label class="c-opt"><input type="checkbox" value="Small business economy"> Small business economy</label>
+          <label class="c-opt"><input type="checkbox" value="Tech sector analysis"> Tech sector analysis</label>
+          <label class="c-opt"><input type="checkbox" value="Real estate & housing"> Real estate &amp; housing</label>
+          <label class="c-opt"><input type="checkbox" value="Labor market trends"> Labor market trends</label>
+          <label class="c-opt"><input type="checkbox" value="Inflation & pricing"> Inflation &amp; pricing</label>
+          <label class="c-opt"><input type="checkbox" value="Global trade & tariffs"> Global trade &amp; tariffs</label>
+          <label class="c-opt"><input type="checkbox" value="Retail & e-commerce"> Retail &amp; e-commerce</label>
+          <label class="c-opt"><input type="checkbox" value="Energy sector"> Energy sector</label>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- S4: Open feedback -->
+    <div class="sec-head"><span class="sec-num">04 —</span><span class="sec-title">In Your Own Words</span></div>
+    <div class="card">
+      <div class="fg">
+        <label>What was the strongest part of this article?</label>
+        <textarea id="a-strong" placeholder="e.g. The way the macro data was tied directly to small business impact — that connection is rare..."></textarea>
+      </div>
+      <div class="fg">
+        <label>What was missing, unclear, or could be stronger?</label>
+        <textarea id="a-weak" placeholder="e.g. Would have liked more on regional differences, the conclusion felt a bit rushed..."></textarea>
+      </div>
+      <div class="fg">
+        <label>Any specific article ideas or requests for Nolan?</label>
+        <textarea id="a-ideas" placeholder="e.g. A deep-dive on tariff impacts on small manufacturers, a breakdown of the 2026 housing market..."></textarea>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- S5: Engagement -->
+    <div class="sec-head"><span class="sec-num">05 —</span><span class="sec-title">Engagement</span></div>
+    <div class="card">
+      <div class="fg">
+        <label>How likely are you to share this article?</label>
+        <div class="scale-row" id="a-share"></div>
+        <div class="scale-labels"><span>Not likely</span><span>Very likely</span></div>
+      </div>
+      <div class="fg">
+        <label>How likely are you to subscribe to the weekly newsletter?<span style="display:block;font-family:var(--mono);font-size:9px;color:var(--mist);margin-top:3px;letter-spacing:0.06em;">0 = not at all · 10 = already subscribed or definitely will</span></label>
+        <div class="scale-row" id="a-sub" style="margin-top:6px;"></div>
+        <div class="scale-labels"><span>Not likely</span><span>Extremely likely</span></div>
+      </div>
+      <div class="fg">
+        <label>Anything else you'd like to say?</label>
+        <textarea id="a-other" placeholder="Optional — any other thoughts, feedback, or reactions..."></textarea>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button class="btn-g" onclick="submitArt()">Submit Feedback →</button>
+      <button class="btn-ghost" onclick="resetArt()">Clear</button>
+    </div>
+    <div class="done" id="a-done">
+      <div class="done-grid"></div>
+      <div class="done-inner">
+        <div class="done-mark">◆</div>
+        <h2>Thank You for <em>Reading</em></h2>
+        <p>Your feedback helps make every future article sharper and more useful. It's genuinely appreciated.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- FOOTER -->
+<footer>
+  <div class="ft">
+    <div class="f-logo">Nolan Cochran <span>Research</span></div>
+    <div class="f-copy">nolancochran14@gmail.com</div>
+    <div class="f-copy">&copy; 2025 Nolan Cochran Research</div>
+  </div>
+</footer>
+
+<!-- ADMIN BAR -->
+<div id="admin-bar">
+  <span class="admin-trigger" onclick="showAdminLogin()">&#9679; Admin — view all responses</span>
+</div>
+
+<!-- ADMIN LOGIN -->
+<div id="admin-login-wrap">
+  <h3>Admin Access</h3>
+  <p class="sub">Enter your access code to view all submitted feedback.</p>
+  <div class="fg">
+    <label>Access code</label>
+    <input type="password" id="admin-code" placeholder="Enter code..." onkeydown="if(event.key==='Enter')checkAdmin()">
+    <div class="login-err" id="login-err">Incorrect code. Try again.</div>
+  </div>
+  <div class="actions" style="margin-top:14px;">
+    <button class="btn-g" onclick="checkAdmin()">Sign In →</button>
+    <button class="btn-ghost" onclick="hideAdminLogin()">Cancel</button>
+  </div>
+</div>
+
+<!-- ADMIN PANEL -->
+<div id="admin-wrap">
+  <div class="a-head">
+    <div>
+      <h2>Admin Dashboard</h2>
+      <p class="sub">Nolan Cochran Research — all feedback responses</p>
+    </div>
+    <div class="a-btns">
+      <button class="a-btn" onclick="exportActive()">Export CSV</button>
+      <button class="a-btn" onclick="hideAdmin()">Close</button>
+    </div>
+  </div>
+
+  <div class="a-form-tabs">
+    <button class="a-form-tab on" onclick="switchAdminTab('biz',this)">Business Analysis Feedback</button>
+    <button class="a-form-tab" onclick="switchAdminTab('art',this)">Article Feedback</button>
+  </div>
+
+  <!-- BIZ TAB -->
+  <div class="a-tab-panel show" id="admin-biz">
+    <div class="a-stats" id="b-a-stats"></div>
+    <div class="resp-list-head"><span>Individual responses</span><span id="b-resp-count"></span></div>
+    <div style="display:flex;gap:8px;margin-bottom:14px;">
+      <button class="a-btn" onclick="exportBizCSV()">Export CSV</button>
+      <button class="a-btn a-btn-danger" onclick="clearBizData()">Clear All</button>
+    </div>
+    <div id="b-resp-list"></div>
+  </div>
+
+  <!-- ARTICLE TAB -->
+  <div class="a-tab-panel" id="admin-art">
+    <div class="a-stats" id="a-a-stats"></div>
+    <div class="a-cat-tabs">
+      <button class="a-cat-tab on" onclick="setArtCat('all',this)">All</button>
+      <button class="a-cat-tab" onclick="setArtCat('Macro',this)">Macro</button>
+      <button class="a-cat-tab" onclick="setArtCat('Sectors',this)">Sectors</button>
+      <button class="a-cat-tab" onclick="setArtCat('Business Analysis',this)">Business</button>
+      <button class="a-cat-tab" onclick="setArtCat('Policy',this)">Policy</button>
+    </div>
+    <div class="resp-list-head"><span id="art-filter-label">All article feedback</span><span id="a-resp-count"></span></div>
+    <div style="display:flex;gap:8px;margin-bottom:14px;">
+      <button class="a-btn" onclick="exportArtCSV()">Export CSV</button>
+      <button class="a-btn a-btn-danger" onclick="clearArtData()">Clear All</button>
+    </div>
+    <div id="a-resp-list"></div>
+  </div>
+</div>
+
+
+<script>
+const ADMIN_CODE='fmy062710', BIZ_KEY='ncr_bizanalysis_fb', ART_KEY='ncr_article_fb';
+let activeAdminTab='biz', artCatFilter='all', selectedCat='';
+
+/* ── SWITCHER ── */
+function switchForm(id,el){
+  document.querySelectorAll('.sw-btn').forEach(b=>b.classList.remove('on'));
+  el.classList.add('on');
+  document.querySelectorAll('.form-panel').forEach(p=>p.classList.remove('active'));
+  document.getElementById('panel-'+id).classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+/* ══════════════ BIZ FORM ══════════════ */
+const bStarsEl=document.getElementById('b-stars');
+let bStarVal=0,bNpsVal=-1;
+const bSc={};
+for(let i=1;i<=5;i++){const s=document.createElement('span');s.className='star';s.textContent='★';s.dataset.v=i;s.onclick=()=>{bStarVal=i;bStarsEl.querySelectorAll('.star').forEach(x=>x.classList.toggle('on',+x.dataset.v<=i));};bStarsEl.appendChild(s);}
+function bScale(id,max){const el=document.getElementById(id);if(!el)return;bSc[id]=0;for(let i=1;i<=max;i++){const b=document.createElement('button');b.className='scale-btn';b.textContent=i;b.type='button';b.onclick=()=>{bSc[id]=i;el.querySelectorAll('.scale-btn').forEach(x=>x.classList.remove('on'));b.classList.add('on');};el.appendChild(b);}}
+bScale('b-accurate',5);bScale('b-relevant',5);
+const bNpsEl=document.getElementById('b-nps');
+for(let i=0;i<=10;i++){const b=document.createElement('button');b.className='scale-btn';b.textContent=i;b.type='button';b.onclick=()=>{bNpsVal=i;bNpsEl.querySelectorAll('.scale-btn').forEach(x=>x.classList.remove('on'));b.classList.add('on');};bNpsEl.appendChild(b);}
+
+function getBiz(){try{return JSON.parse(localStorage.getItem(BIZ_KEY))||[];}catch{return[];}}
+function submitBiz(){
+  const r={id:'BA'+Date.now(),ts:ts(),biz:v('b-biz'),industry:v('b-industry','sel'),type:v('b-type','sel'),stars:bStarVal||'—',accurate:bSc['b-accurate']||'—',relevant:bSc['b-relevant']||'—',timing:radio('b-timing'),act:radio('b-act'),nps:bNpsVal>=0?bNpsVal:'—',useful:v('b-useful'),improve:v('b-improve'),returnQ:radio('b-return')};
+  save(BIZ_KEY,r);show('b-done');
+}
+function resetBiz(){
+  resetSection('biz-wrap');
+  bStarVal=0;bStarsEl.querySelectorAll('.star').forEach(s=>s.classList.remove('on'));
+  Object.keys(bSc).forEach(k=>{bSc[k]=0;document.getElementById(k)?.querySelectorAll('.scale-btn').forEach(b=>b.classList.remove('on'));});
+  bNpsVal=-1;bNpsEl.querySelectorAll('.scale-btn').forEach(b=>b.classList.remove('on'));
+  hide('b-done');
+}
+
+/* ══════════════ ARTICLE FORM ══════════════ */
+const aStarsEl=document.getElementById('a-stars');
+let aStarVal=0,aSubVal=-1;
+const aSc={};
+for(let i=1;i<=5;i++){const s=document.createElement('span');s.className='star';s.textContent='★';s.dataset.v=i;s.onclick=()=>{aStarVal=i;aStarsEl.querySelectorAll('.star').forEach(x=>x.classList.toggle('on',+x.dataset.v<=i));};aStarsEl.appendChild(s);}
+function aScale(id,max){const el=document.getElementById(id);if(!el)return;aSc[id]=0;for(let i=1;i<=max;i++){const b=document.createElement('button');b.className='scale-btn';b.textContent=i;b.type='button';b.onclick=()=>{aSc[id]=i;el.querySelectorAll('.scale-btn').forEach(x=>x.classList.remove('on'));b.classList.add('on');};el.appendChild(b);}}
+aScale('a-clarity',5);aScale('a-rigor',5);aScale('a-useful',5);aScale('a-share',5);
+// NPS 0-10 for newsletter
+const aSubEl=document.getElementById('a-sub');
+for(let i=0;i<=10;i++){const b=document.createElement('button');b.className='scale-btn';b.textContent=i;b.type='button';b.onclick=()=>{aSubVal=i;aSubEl.querySelectorAll('.scale-btn').forEach(x=>x.classList.remove('on'));b.classList.add('on');};aSubEl.appendChild(b);}
+
+function setCat(cat,el){
+  selectedCat=cat;
+  document.querySelectorAll('.cpill').forEach(p=>p.classList.remove('on'));
+  el.classList.add('on');
+}
+
+function getArt(){try{return JSON.parse(localStorage.getItem(ART_KEY))||[];}catch{return[];}}
+function submitArt(){
+  const parts=[...document.querySelectorAll('#art-wrap input[type="checkbox"]:checked')].map(x=>x.value);
+  const topicVals=['Fed policy & interest rates','Consumer spending trends','Small business economy','Tech sector analysis','Real estate & housing','Labor market trends','Inflation & pricing','Global trade & tariffs','Retail & e-commerce','Energy sector'];
+  const partVals=['The data and evidence','The analysis and interpretation','The macro / economic context','The business implications','The conclusions and takeaways','The writing and structure'];
+  const bestParts=parts.filter(v=>partVals.includes(v));
+  const topics=parts.filter(v=>topicVals.includes(v));
+  const r={id:'AF'+Date.now(),ts:ts(),cat:selectedCat||'—',title:v('a-title'),source:v('a-source','sel'),reader:v('a-reader','sel'),readerType:radio('a-type'),stars:aStarVal||'—',clarity:aSc['a-clarity']||'—',rigor:aSc['a-rigor']||'—',useful:aSc['a-useful']||'—',length:radio('a-length'),bestParts:bestParts.length?bestParts.join(', '):'—',changed:radio('a-changed'),topics:topics.length?topics.join(', '):'—',strong:v('a-strong'),weak:v('a-weak'),ideas:v('a-ideas'),share:aSc['a-share']||'—',sub:aSubVal>=0?aSubVal:'—',other:v('a-other')};
+  save(ART_KEY,r);show('a-done');
+}
+function resetArt(){
+  resetSection('art-wrap');
+  aStarVal=0;aStarsEl.querySelectorAll('.star').forEach(s=>s.classList.remove('on'));
+  Object.keys(aSc).forEach(k=>{aSc[k]=0;document.getElementById(k)?.querySelectorAll('.scale-btn').forEach(b=>b.classList.remove('on'));});
+  aSubVal=-1;aSubEl.querySelectorAll('.scale-btn').forEach(b=>b.classList.remove('on'));
+  // reset cat pills
+  document.querySelectorAll('.cpill').forEach(p=>p.classList.remove('on'));
+  document.querySelector('.cpill[data-cat=""]').classList.add('on');
+  selectedCat='';
+  hide('a-done');
+}
+
+/* ══════════════ HELPERS ══════════════ */
+function ts(){return new Date().toLocaleString('en-US',{month:'short',day:'numeric',year:'numeric',hour:'2-digit',minute:'2-digit'});}
+function v(id,type){const el=document.getElementById(id);if(!el)return'—';const val=el.value.trim();return val||'—';}
+function radio(name){return document.querySelector(`input[name="${name}"]:checked`)?.value||'—';}
+function save(key,r){const all=JSON.parse(localStorage.getItem(key)||'[]');all.push(r);localStorage.setItem(key,JSON.stringify(all));}
+function show(id){const el=document.getElementById(id);el.style.display='block';el.scrollIntoView({behavior:'smooth'});}
+function hide(id){document.getElementById(id).style.display='none';}
+function resetSection(wrapId){
+  document.querySelectorAll('#'+wrapId+' input,#'+wrapId+' textarea,#'+wrapId+' select').forEach(el=>{
+    if(el.type==='checkbox'||el.type==='radio')el.checked=false;else el.value='';
+  });
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+/* ══════════════ ADMIN ══════════════ */
+function showAdminLogin(){document.getElementById('admin-login-wrap').style.display='block';document.getElementById('admin-code').value='';document.getElementById('login-err').style.display='none';document.getElementById('admin-login-wrap').scrollIntoView({behavior:'smooth'});}
+function hideAdminLogin(){document.getElementById('admin-login-wrap').style.display='none';}
+function checkAdmin(){
+  if(document.getElementById('admin-code').value===ADMIN_CODE){
+    document.getElementById('admin-login-wrap').style.display='none';
+    document.getElementById('admin-wrap').style.display='block';
+    renderBizAdmin();renderArtAdmin();
+    document.getElementById('admin-wrap').scrollIntoView({behavior:'smooth'});
+  }else{document.getElementById('login-err').style.display='block';document.getElementById('admin-code').value='';}
+}
+function hideAdmin(){document.getElementById('admin-wrap').style.display='none';window.scrollTo({top:0,behavior:'smooth'});}
+function switchAdminTab(tab,el){
+  activeAdminTab=tab;
+  document.querySelectorAll('.a-form-tab').forEach(t=>t.classList.remove('on'));el.classList.add('on');
+  document.getElementById('admin-biz').classList.toggle('show',tab==='biz');
+  document.getElementById('admin-art').classList.toggle('show',tab==='art');
+}
+function exportActive(){activeAdminTab==='biz'?exportBizCSV():exportArtCSV();}
+function dl(csv,name){const a=document.createElement('a');a.href='data:text/csv;charset=utf-8,'+encodeURIComponent(csv);a.download=name;a.click();}
+function starsHtml(n){return n!=='—'?'<span class="stars-gold">'+'★'.repeat(+n)+'</span><span class="stars-dim">'+'★'.repeat(5-+n)+'</span>':'—';}
+
+/* BIZ ADMIN */
+function renderBizAdmin(){
+  const data=getBiz(),n=data.length;
+  const ns=data.filter(r=>r.stars!=='—').map(r=>+r.stars);
+  const nn=data.filter(r=>r.nps!=='—').map(r=>+r.nps);
+  const avgS=ns.length?(ns.reduce((a,b)=>a+b,0)/ns.length).toFixed(1):'—';
+  const avgN=nn.length?(nn.reduce((a,b)=>a+b,0)/nn.length).toFixed(1):'—';
+  const act=data.filter(r=>r.act==='Very likely'||r.act==='Likely').length;
+  document.getElementById('b-a-stats').innerHTML=`<div class="a-stat"><div class="a-stat-l">Responses</div><div class="a-stat-v">${n}</div></div><div class="a-stat"><div class="a-stat-l">Avg rating</div><div class="a-stat-v">${avgS}</div><div class="a-stat-s">out of 5</div></div><div class="a-stat"><div class="a-stat-l">Avg NPS</div><div class="a-stat-v">${avgN}</div><div class="a-stat-s">out of 10</div></div><div class="a-stat"><div class="a-stat-l">Likely to act</div><div class="a-stat-v">${act}</div><div class="a-stat-s">of ${n}</div></div>`;
+  document.getElementById('b-resp-count').textContent=n?`${n} submission${n>1?'s':''}`:'' ;
+  if(!n){document.getElementById('b-resp-list').innerHTML='<div class="empty-resp"><p>No responses yet.</p></div>';return;}
+  document.getElementById('b-resp-list').innerHTML=[...data].reverse().map(r=>`<div class="resp-card"><div class="resp-meta"><span class="resp-id">${r.id}</span><span class="resp-time">${r.ts}</span>${r.industry!=='—'?`<span class="resp-tag">${r.industry}</span>`:''}${r.type!=='—'?`<span class="resp-tag">${r.type}</span>`:''}</div><div class="resp-grid"><div class="resp-row"><div class="rk">Rating</div><div class="rv">${starsHtml(r.stars)}</div></div><div class="resp-row"><div class="rk">NPS</div><div class="rv">${r.nps!=='—'?r.nps+' / 10':'—'}</div></div><div class="resp-row"><div class="rk">Accuracy</div><div class="rv">${r.accurate!=='—'?r.accurate+' / 5':'—'}</div></div><div class="resp-row"><div class="rk">Relevance</div><div class="rv">${r.relevant!=='—'?r.relevant+' / 5':'—'}</div></div><div class="resp-row"><div class="rk">Timing</div><div class="rv">${r.timing}</div></div><div class="resp-row"><div class="rk">Will act</div><div class="rv">${r.act}</div></div><div class="resp-row"><div class="rk">Would return</div><div class="rv">${r.returnQ}</div></div><div class="resp-row"><div class="rk">Business</div><div class="rv">${r.biz}</div></div>${r.useful!=='—'?`<div class="resp-row full"><div class="rk">Most useful</div><div class="rv">${r.useful}</div></div>`:''}${r.improve!=='—'?`<div class="resp-row full"><div class="rk">Improvements</div><div class="rv">${r.improve}</div></div>`:''}</div></div>`).join('');
+}
+function clearBizData(){if(confirm('Delete all business analysis responses?')){localStorage.removeItem(BIZ_KEY);renderBizAdmin();}}
+function exportBizCSV(){
+  const d=getBiz();if(!d.length){alert('No data.');return;}
+  const h=['ID','Timestamp','Business','Industry','Type','Stars','Accuracy','Relevance','Timing','Likely to Act','NPS','Would Return','Most Useful','Improvements'];
+  const rows=d.map(r=>[r.id,r.ts,r.biz,r.industry,r.type,r.stars,r.accurate,r.relevant,r.timing,r.act,r.nps,r.returnQ,r.useful,r.improve].map(v=>`"${String(v).replace(/"/g,'""')}"`).join(','));
+  dl([h.join(','),...rows].join('\n'),'ncr_bizanalysis_feedback.csv');
+}
+
+/* ARTICLE ADMIN */
+const catColors={'Macro':'blue','Sectors':'purple','Business Analysis':'green','Policy':'orange'};
+function setArtCat(cat,el){
+  artCatFilter=cat;
+  document.querySelectorAll('.a-cat-tab').forEach(t=>t.classList.remove('on'));el.classList.add('on');
+  document.getElementById('art-filter-label').textContent=cat==='all'?'All article feedback':cat+' feedback';
+  renderArtList();
+}
+function renderArtAdmin(){
+  const data=getArt(),n=data.length;
+  const ns=data.filter(r=>r.stars!=='—').map(r=>+r.stars);
+  const avgS=ns.length?(ns.reduce((a,b)=>a+b,0)/ns.length).toFixed(1):'—';
+  const nsub=data.filter(r=>r.sub!=='—').map(r=>+r.sub);
+  const avgSub=nsub.length?(nsub.reduce((a,b)=>a+b,0)/nsub.length).toFixed(1):'—';
+  const changed=data.filter(r=>r.changed==='Yes, significantly'||r.changed==='Yes, somewhat').length;
+  document.getElementById('a-a-stats').innerHTML=`<div class="a-stat"><div class="a-stat-l">Responses</div><div class="a-stat-v">${n}</div></div><div class="a-stat"><div class="a-stat-l">Avg rating</div><div class="a-stat-v">${avgS}</div><div class="a-stat-s">out of 5</div></div><div class="a-stat"><div class="a-stat-l">Newsletter NPS</div><div class="a-stat-v">${avgSub}</div><div class="a-stat-s">out of 10</div></div><div class="a-stat"><div class="a-stat-l">Changed thinking</div><div class="a-stat-v">${changed}</div><div class="a-stat-s">of ${n} readers</div></div>`;
+  renderArtList();
+}
+function renderArtList(){
+  const data=getArt();
+  const filtered=artCatFilter==='all'?data:data.filter(r=>r.cat===artCatFilter);
+  document.getElementById('a-resp-count').textContent=filtered.length?`${filtered.length} response${filtered.length>1?'s':''}`:'' ;
+  if(!filtered.length){document.getElementById('a-resp-list').innerHTML='<div class="empty-resp"><p>No responses yet.</p></div>';return;}
+  document.getElementById('a-resp-list').innerHTML=[...filtered].reverse().map(r=>{
+    const cc=catColors[r.cat]||'';
+    return`<div class="resp-card"><div class="resp-meta"><span class="resp-id">${r.id}</span><span class="resp-time">${r.ts}</span>${r.cat!=='—'?`<span class="resp-tag ${cc}">${r.cat}</span>`:''}${r.readerType!=='—'?`<span class="resp-tag">${r.readerType}</span>`:''}</div><div class="resp-grid">${r.title!=='—'?`<div class="resp-row full"><div class="rk">Article</div><div class="rv" style="font-family:var(--serif);font-size:15px;font-weight:700;">${r.title}</div></div>`:''}<div class="resp-row"><div class="rk">Rating</div><div class="rv">${starsHtml(r.stars)}</div></div><div class="resp-row"><div class="rk">Newsletter NPS</div><div class="rv">${r.sub!=='—'?r.sub+' / 10':'—'}</div></div><div class="resp-row"><div class="rk">Clarity</div><div class="rv">${r.clarity!=='—'?r.clarity+' / 5':'—'}</div></div><div class="resp-row"><div class="rk">Rigor</div><div class="rv">${r.rigor!=='—'?r.rigor+' / 5':'—'}</div></div><div class="resp-row"><div class="rk">Usefulness</div><div class="rv">${r.useful!=='—'?r.useful+' / 5':'—'}</div></div><div class="resp-row"><div class="rk">Length</div><div class="rv">${r.length}</div></div><div class="resp-row"><div class="rk">Changed thinking</div><div class="rv">${r.changed}</div></div><div class="resp-row"><div class="rk">Source</div><div class="rv">${r.source}</div></div><div class="resp-row"><div class="rk">Reader type</div><div class="rv">${r.reader}</div></div><div class="resp-row full"><div class="rk">Most valuable parts</div><div class="rv">${r.bestParts}</div></div><div class="resp-row full"><div class="rk">Requested topics</div><div class="rv">${r.topics}</div></div>${r.strong!=='—'?`<div class="resp-row full"><div class="rk">Strongest part</div><div class="rv">${r.strong}</div></div>`:''} ${r.weak!=='—'?`<div class="resp-row full"><div class="rk">Could be stronger</div><div class="rv">${r.weak}</div></div>`:''} ${r.ideas!=='—'?`<div class="resp-row full"><div class="rk">Article ideas</div><div class="rv">${r.ideas}</div></div>`:''} ${r.other!=='—'?`<div class="resp-row full"><div class="rk">Other comments</div><div class="rv">${r.other}</div></div>`:''}</div></div>`;
+  }).join('');
+}
+function clearArtData(){if(confirm('Delete all article feedback responses?')){localStorage.removeItem(ART_KEY);renderArtAdmin();}}
+function exportArtCSV(){
+  const d=getArt();if(!d.length){alert('No data.');return;}
+  const h=['ID','Timestamp','Category','Article Title','Source','Reader Frequency','Reader Type','Stars','Clarity','Rigor','Usefulness','Length','Most Valuable Parts','Changed Thinking','Requested Topics','Strongest Part','Could Be Stronger','Article Ideas','Share Likelihood','Newsletter NPS','Other'];
+  const rows=d.map(r=>[r.id,r.ts,r.cat,r.title,r.source,r.reader,r.readerType,r.stars,r.clarity,r.rigor,r.useful,r.length,r.bestParts,r.changed,r.topics,r.strong,r.weak,r.ideas,r.share,r.sub,r.other].map(v=>`"${String(v).replace(/"/g,'""')}"`).join(','));
+  dl([h.join(','),...rows].join('\n'),'ncr_article_feedback.csv');
+}
+</script>
+</body>
+</html>
